@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" 
+            content="width=device-width, initial-scale=1.0">
+        <title>Rescisão Trabalhista</title>
+        <style>
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f8;
+                margin: 0;
+                padding: 0;
+
+            }header {
+                background-color: #004aad;
+                color: white;
+                text-align: center;
+                padding: 20px 0;
+
+            }main {
+                max-width: 600px;
+                margin: 30px auto;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        
+            }h2 {
+                color: #004aad;
+                margin-bottom: 10px;
+        
+            }label {
+                display: block;
+                margin-top: 15px;
+                font-weight: bold;
+        
+            }input[type="date"] {
+                width: 100%;
+                padding: 8px;
+                margin-top: 5px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+        
+            }.motivos {
+                margin-top: 20px; 
+        
+            }motivos label {
+                display: block;
+                background: #e6e9ef;
+                padding: 10px;
+                border-radius: 8px;
+                margin-bottom: 8px;
+                cursor: pointer;
+                transition: background 0.3s;
+        
+            }motivos label:hover {
+                background: #d0d7e2;
+        
+            }input[type="radio"] {
+                margin-right: 10px;
+        
+            }button {
+                margin-top: 20px;
+                background-color: #004aad;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 16px;
+       
+            }button:hover {
+                background-color: #003b8a;}
+        
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>Rescisão Trabalhista</h1>
+        </header>
+        <main>
+            <form action="resultado.html" method="get">
+                <section>
+                    <h2>Período Trabalhado</h2>
+                        <label for="inicio">Início:</label>
+                        <input type="date" 
+                            id="inicio" 
+                            name="inicio" 
+                            min="1950-01-01" 
+                            max="2026-12-31" required>
+                
+                        <label for="desligamento">Desligamento:</label>
+                        <input type="date" 
+                            id="desligamento" 
+                            name="desligamento" 
+                            min="1950-01-01" 
+                            max="2026-12-31" required>
+                </section>
+
+                <section class="motivos">
+                    <h2>Motivo do Desligamento</h2>
+                        <select name="motivo" required>
+                            <option>Demissão sem Justa Causa</option>
+                            <option>Demissão com Justa Causa</option>
+                            <option>Pedido de Demissão</option>
+                            <option>Término de Contrato</option>
+                            <option>Rescisão Indireta</option>
+                        </select>
+
+                    <h2>Dados Adicionais</h2>
+
+                    <label>Salário Mensal (R$):</label>
+                    <input type="number" name="salario" step="0.01" required>
+
+                    <label>Aviso Prévio Cumprido?</label>
+                    <select name="aviso">
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+
+                    <label>Possuia Férias Vencidas?</label>
+                    <select name="ferias">
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </section>
+            <button type="submit">Avançar</button>
+            </form>
+        </main>
+    </body>
+</html>

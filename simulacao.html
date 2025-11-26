@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+
+        <title>Simulação de Rescisão</title>
+
+        <style>
+
+             body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f8;
+                margin: 0;
+                padding: 0;
+
+            }header {
+                background-color: #004aad;
+                color: white;
+                text-align: center;
+                padding: 20px 0;
+            
+            }main {
+                max-width: 600px;
+                margin: 30px auto;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            
+            }h2 {
+                color: #004aad;
+            
+            }.dados {
+                margin-top: 20px;
+                background-color: #eef1f5;
+                padding: 15px;
+                border-radius: 8px;
+            
+            }.resultado {
+                background-color: #dff0d8;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 15px;
+                color: #2f6627;
+            
+            }a {
+                display: inline-block;
+                margin-top: 20px;
+                background-color: #004aad;
+                color: white;
+                text-decoration: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+            
+            }a:hover {
+                background-color: #003b8a;}
+
+        </style>
+    </head>
+    <body>
+
+        <header>
+            <h1>Resultado Final</h1>
+        </header>
+
+        <main>
+
+            <h2>Resultado da Rescisão</h2>
+            <div class="resultado" id="resultado"></div>
+            <a href="index.html">Voltar ao início</a>
+
+        </main>
+
+        <script>
+
+            const params = new URLSearchParams(window.location.search);
+
+            const inicio = params.get("inicio");
+            const desligamento = params.get("desligamento");
+            const motivo = params.get("motivo");
+            const salario = params.get("salario");
+            const aviso = params.get("aviso");
+            const ferias = params.get("ferias");
+
+            function calcularTempoTrabalhado(inicio, desligamento) {
+                const dataInicio = new Date(inicio);
+                const dataFim = new Date(desligamento);
+
+                let anos = dataFim.getFullYear() - dataInicio.getFullYear();
+                let meses = dataFim.getFullMonth() - dataInicio.getFullMonth();
+                if (meses < 0) {anos--; meses += 12;}
+                return {anos, meses};
+            }
+            const tempo = calcularTempoTrabalhado(inicio, desligamento);
+
+            const saldoSalario = salario;
+            const avisoPrevio = aviso === "sim" ? 0 : salario;
+            const decimoTerceiro = (tempo.meses / 12) * salario;
+            const feriasProporcionais = (tempo.meses / 12) * salario;
+            const tercoFeriasProporcional = feriasProporcionais / 3;
+            const feriasVencidas = ferias === "sim" ? salario : 0;
+            const tercoFeriasVencidas = ferias === "sim" ? salario / 3 : 0;
+            const fgts = salario * 0.08 * (tempo.anos * 12 + tempo.meses);
+            const multaFgts = motivo === "Demissão sem justa causa" || motivo === "Recisão Indireta" ? fgts * 0.4 : 0;
+            
+            let total = 0;
+            const detalhes = [];
+
+            switch (motivo) {
+
+                case "Demissão sem justa causa":
+                case "Recisão Indireta":
+                    total = saldoSalario + avisoPrevio + decimoTerceiro + feriasProporcionais + tercoFeriasProporcional + feriasVencidas + tercoFeriasVencidas + fgts + multaFgts;
+                    detalhes.push(["Saldo de Salário", saldoSalario]);
+                    detalhes.push(["Aviso Prévio", avisoPrevio]);
+                    detalhes.push(["13° Proporcional", decimoTerceiro]);
+                    detalhes.push(["Férias Proporcionais", feriasProporcionais]);
+                    detalhes.push(["1/3 Férias Proporcional", tercoFeriasProporcional]);
+                    if (ferias === "sim") {
+                        detalhes.push(["Férias Vencidas", feriasVencidas]);
+                        detalhes.push(["1/3 de Férias Vencidas", tercoFeriasVencidas]);
+                    }
+                    detalhes.push(["Multa 40% FGTS", multaFgts]);
+                    break;
+
+                    case "Demissão com Justa Causa":
+                        total = saldoSalario + feriasVencidas + tercoFeriasVencidas;
+                        detalhes.push(["Saldo de Sálario", saldoSalario]);
+                        if (ferias === "sim") {
+                            detalhes.push(["Férias Vencidas", feriasVencidas]);
+                            detalhes.push(["1/3 de Férias Vencidas", tercoFeriasVencidas]);
+                    }
+                    break;
+
+                    case "Pedido de Demissão":
+                    case "Término de Contrato":
+                        total = saldoSalario + decimoTerceiro + feriasProporcionais + tercoFeriasProporcional + feriasVencidas + tercoFeriasVencidas;
+                        detalhes.push(["Saldo de Salário", saldoSalario]);
+                        detalhes.push(["13° Proporcional", decimoTerceiro]);
+                        detalhes.push(["Férias Proporcionais", feriasProporcionais]);
+                        detalhes.push(["1/3 Férias Proporcional", tercoFeriasProporcional]);
+                        if (ferias === "sim") {
+                            detalhes.push(["Férias Vencidas", feriasVencidas]);
+                            detalhes.push(["1/3 de Férias Vencidas", tercoFeriasVencidas]);
+                        }
+                        break;
+
+            }
+
+            document.getElementById("resumo").innerHTML = `
+            <h2>Resumo da Simulação</h2>
+            <p><strong>Motivo:</strong> ${motivo}</p>
+            <p><strong>Tempo Trabalhado:</strong> 
+                ${tempo.anos} ano(s), ${tempo.meses} mês(es) e ${tempo.dias} dia(s).</p>
+             <p><strong>Salário Base:</strong> R$ ${salario.toFixed(2)}</p>
+             <p><strong>Férias Vencidas:</strong> ${ferias}</p>
+             <p><strong>Cumpriu Aviso Prévio:</strong> ${aviso}</p>
+            `;
+
+            detalhes.forEach(([descricao, valor]) => {
+                tabelaHTML += `<tr><td>${descricao}</td><td>${valor.toFixed(2)}</td></tr>`;
+            });
+
+            document.getElementById("resultado").innerText = `
+            <h2>Valor Total Estimado da Rescisão: </h2>
+            <h1>R$ ${Total.toFixed(2)}</h1>`;
+        </script>
+
+    </body>
+</html>
